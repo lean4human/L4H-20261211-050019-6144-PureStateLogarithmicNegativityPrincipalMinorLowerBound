@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ be any positive integer. Fix the computational product basis $\\{\\lvert n,m\\rangle\\}_{0\\le n,m<d}$ of $\\mathbb{C}^d\\otimes\\mathbb{C}^d$. Take any complex amplitude matrix $C=(c_{nm})\\in\\mathbb{C}^{d\\times d}$",
+      "id": "dimension-and-basis",
+      "lean_fragment": "∀ (d : ℕ) (C : Matrix (Fin d) (Fin d) ℂ),\n    0 < d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\sum_{n,m=0}^{d-1}\\lvert c_{nm}\\rvert^2=\\operatorname{Tr}(CC^\\dagger)=1$",
+      "id": "normalization",
+      "lean_fragment": "(∑ n, ∑ m, ‖C n m‖ ^ 2) = (1 : ℝ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $\\lvert\\psi\\rangle=\\sum_{n,m=0}^{d-1}c_{nm}\\lvert n,m\\rangle$ and $\\rho=\\lvert\\psi\\rangle\\langle\\psi\\rvert$.",
+      "id": "pure-state-density",
+      "lean_fragment": "let partialTranspose : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n      fun x y => C x.1 y.2 * star (C y.1 x.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\Gamma_B$ for partial transpose on the second subsystem in the fixed basis, so $(\\rho^{\\Gamma_B})_{(n,m),(p,q)}=c_{nq}\\overline{c_{pm}}$.",
+      "id": "second-factor-partial-transpose",
+      "lean_fragment": "let partialTranspose : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n      fun x y => C x.1 y.2 * star (C y.1 x.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\lambda_k$ be the eigenvalues of $\\rho^{\\Gamma_B}$, counted with multiplicity. Define its exact logarithmic negativity by\n$$\nN_e(C)=\\sum_{\\lambda_k<0}\\lvert\\lambda_k\\rvert,\n\\qquad LN_e(C)=\\log_2\\!\\bigl(1+2N_e(C)\\bigr).\n$$",
+      "id": "exact-logarithmic-negativity",
+      "lean_fragment": "let traceNorm : ℝ := RCLike.re (CFC.sqrt (partialTransposeᴴ * partialTranspose)).trace\n    Real.logb 2 (1 + 2 * approximateNegativity) ≤ Real.logb 2 traceNorm",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the principal-minor approximation by\n$$\nN_a(C)=\\frac12\\sum_{n=0}^{d-1}\\sum_{\\substack{0\\le m<d\\\\m\\ne n}}\n\\bigl\\lvert c_{nn}c_{mm}-c_{nm}c_{mn}\\bigr\\rvert,\n\\qquad LN_a(C)=\\log_2\\!\\bigl(1+2N_a(C)\\bigr).\n$$",
+      "id": "principal-minor-approximation",
+      "lean_fragment": "let approximateNegativity : ℝ :=\n      (1 / 2) * ∑ n, ∑ m, if m = n then 0 else ‖C n n * C m m - C n m * C m n‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $LN_a(C)\\le LN_e(C)$ hold for every such $d$ and $C$?",
+      "id": "universal-lower-bound",
+      "lean_fragment": "Real.logb 2 (1 + 2 * approximateNegativity) ≤ Real.logb 2 traceNorm",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-003e759dfc46975bb119a232e67c09c878cf7acb",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition precisely expresses the authors’ general pure state lower bound for every positive finite common subsystem dimension and every normalized complex amplitude matrix. It uses the trace norm of the second subsystem partial transpose to express the exact logarithmic negativity and retains the principal determinant formula and its factor of one half. The source presents numerical evidence and a plausibility argument for this general assertion.",
+      "credit": "Paul M. Alsing and Richard J. Birrittella introduced the approximation and reported numerical evidence for the general lower bound in their April 2024 arXiv preprint. They analytically established equality for arbitrary two qubit pure states. The existing Trureturing settlement of the separate positive Hermitian amplitude ensemble sandwich covers a restricted amplitude class.",
+      "motivation": "The authors seek a computable witness of entanglement for normalized bipartite pure states in a fixed product basis. Summing the magnitudes of two by two principal determinants of the amplitude matrix gives a candidate lower bound for logarithmic negativity that can be evaluated directly from the amplitudes.",
+      "statement": "Set $\\lvert\\psi\\rangle=\\sum_{n,m=0}^{d-1}c_{nm}\\lvert n,m\\rangle$ and $\\rho=\\lvert\\psi\\rangle\\langle\\psi\\rvert$. Write $\\Gamma_B$ for partial transpose on the second subsystem in the fixed basis, so $(\\rho^{\\Gamma_B})_{(n,m),(p,q)}=c_{nq}\\overline{c_{pm}}$. Let $\\lambda_k$ be the eigenvalues of $\\rho^{\\Gamma_B}$, counted with multiplicity. Define its exact logarithmic negativity by\n$$\nN_e(C)=\\sum_{\\lambda_k<0}\\lvert\\lambda_k\\rvert,\n\\qquad LN_e(C)=\\log_2\\!\\bigl(1+2N_e(C)\\bigr).\n$$\n\nDefine the principal-minor approximation by\n$$\nN_a(C)=\\frac12\\sum_{n=0}^{d-1}\\sum_{\\substack{0\\le m<d\\\\m\\ne n}}\n\\bigl\\lvert c_{nn}c_{mm}-c_{nm}c_{mn}\\bigr\\rvert,\n\\qquad LN_a(C)=\\log_2\\!\\bigl(1+2N_a(C)\\bigr).\n$$\n\nDoes $LN_a(C)\\le LN_e(C)$ hold for every such $d$ and $C$?",
+      "title": "Alsing and Birrittella’s lower-bound conjecture for pure-state logarithmic negativity"
+    },
+    "zh": {
+      "contribution": "冻结命题准确表达原作者对一般纯态提出的下界，量化任意正的有限共同维数及任意归一化复振幅矩阵。它用第二个子系统偏转置的迹范数表示精确对数负性，并保留互异有序指标的主子式绝对值半和。原文对一般情形给出数值证据和合理性论证。",
+      "credit": "Paul M. Alsing 与 Richard J. Birrittella 在二〇二四年四月的预印本中提出主子式近似并报告一般下界的数值证据，解析证明任意两量子比特纯态情形的等式。Trureturing 已有的同文半正定厄米振幅系综夹逼证明覆盖受限振幅类。",
+      "motivation": "原作者希望为固定计算乘积基中的归一化双体纯态获得易于计算的纠缠见证。振幅矩阵各二阶主子式绝对值之和给出了候选的对数负性下界，可以直接利用振幅计算。",
+      "statement": "设 $\\lvert\\psi\\rangle=\\sum_{n,m=0}^{d-1}c_{nm}\\lvert n,m\\rangle$，并记 $\\rho=\\lvert\\psi\\rangle\\langle\\psi\\rvert$。以 $\\Gamma_B$ 表示在固定基下对第二个子系统作偏转置，因此 $(\\rho^{\\Gamma_B})_{(n,m),(p,q)}=c_{nq}\\overline{c_{pm}}$。令 $\\lambda_k$ 为 $\\rho^{\\Gamma_B}$ 的特征值，按重数计。定义精确对数负性\n$$\nN_e(C)=\\sum_{\\lambda_k<0}\\lvert\\lambda_k\\rvert,\n\\qquad LN_e(C)=\\log_2\\!\\bigl(1+2N_e(C)\\bigr).\n$$\n\n定义由二阶主子式给出的近似量\n$$\nN_a(C)=\\frac12\\sum_{n=0}^{d-1}\\sum_{\\substack{0\\le m<d\\\\m\\ne n}}\n\\bigl\\lvert c_{nn}c_{mm}-c_{nm}c_{mn}\\bigr\\rvert,\n\\qquad LN_a(C)=\\log_2\\!\\bigl(1+2N_a(C)\\bigr).\n$$\n\n对每个这样的 $d$ 和 $C$，是否都有 $LN_a(C)\\le LN_e(C)$？",
+      "title": "Alsing 与 Birrittella 的纯态对数负性下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-050019-6144-PureStateLogarithmicNegativityPrincipalMinorLowerBound",
+  "review_scope": {
+    "boundary_cases": "Dimension one is meaningful and both negativities vanish then. Singular amplitudes, zero entries, normalized product states and entangled states are allowed. Zero eigenvalues of the partial transpose pose no difficulty because they contribute zero to the trace norm. Dimension zero cannot have the required normalized state.",
+    "correspondence": {
+      "conclusion": "The base two logarithm of one plus twice the approximate negativity is at most the base two logarithm of the trace norm of the partial transpose. Equality is allowed, matching the general weak lower bound stated in the original preprint.",
+      "correspondence": "Every term of the frozen English manuscript occurs in the decoded publication statement or assumptions and the Chinese text expresses the same objects and quantifiers. The direct entry rule for the partial transpose is Hermitian and trace preserving. For such a trace one matrix the absolute eigenvalue sum equals one plus twice the sum of magnitudes of negative eigenvalues, which establishes the equivalence of the exact logarithmic expressions in the prose and Lean.",
+      "definitions": "The pure state is the vector with entries of the amplitude matrix in the fixed computational product basis. The second factor partial transpose has entry obtained from the pure density outer product by exchanging second labels. Its trace norm, expressed as the real trace of the positive square root of the adjoint product, equals one plus twice the negativity. The approximation is half the ordered sum of the absolute values of the two by two principal determinants. Both logarithms have base two.",
+      "hypotheses": "Every common subsystem dimension is a positive natural number. Each amplitude is an arbitrary square matrix over the complex numbers whose squared entry norm sum is one. The finite labels preserve the fixed basis and the normalization is precisely the trace of the amplitude times its adjoint being one.",
+      "reviewer": "site-review-TqodAyvPptxk_lfbTCLd_xn6gEwJky_rE0FVCeMCEZE",
+      "scope": "The target is the separate arbitrary complex pure state conjecture. The same paper also discusses the positive Hermitian amplitude ensemble sandwich and upper equality for real amplitudes in equation twenty two. Those distinct claims have a separate existing record and the team theorem for them assumes positive semidefinite amplitudes. The two qubit equality is a special case already established by the original authors.",
+      "source_statement": "Alsing and Birrittella, April 2024 arXiv preprint, introduction on pages one and two, Section Three subsection A on pages four and five, equations eleven a and eleven b, subsection B on page six after equation fifteen c, and Section Five on page eleven. They propose the general lower bound on the exact logarithmic negativity for arbitrary normalized complex pure state amplitude matrices."
+    },
+    "dependencies": "The proposition directly imports Mathlib and uses finite sums, complex matrix entries and norms, adjoints, the positive matrix square root and the real logarithm with base two. The mathematical correspondence requires the finite dimensional spectral description of the trace norm of a Hermitian trace one matrix. The available fixed team theorem has additional positivity assumptions and establishes a different ensemble statement. Source correspondence has been checked statically and target elaboration and proof verification are left to the service and repository CI.",
+    "domains": "The dimension is a positive natural number and both subsystem labels lie in the finite type of that cardinality. The amplitude entries are complex numbers and their norms, the negativity, the trace norm and both logarithms are real numbers. The partial transpose is a complex square matrix indexed by pairs of subsystem labels.",
+    "nonvacuity": "For each positive dimension the matrix with one unit entry in the first row and first column and all other entries zero is normalized, and gives a product state. The approximation is zero and the trace norm is one. In dimension two the diagonal normalized matrix with two equal positive entries gives an entangled example with nonzero approximate negativity, confirming the condition is not empty or restricted to zero negativity.",
+    "preparer": "site-publication-003e759dfc46975bb119a232e67c09c878cf7acb",
+    "reviewer": "site-review-TqodAyvPptxk_lfbTCLd_xn6gEwJky_rE0FVCeMCEZE",
+    "source_sha256": "70b6080e69f11035b98ac6bcc6c4ca95c544bc6df430a4a07d406b655ca63b0e",
+    "target_digest": "8fc8c8e8639613e3a8bf4e1f7d7df61fd99b7371118283afc37008a4fb742b00"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul M. Alsing",
+      "Richard J. Birrittella"
+    ],
+    "locator": "Section Three, subsection A, page four, equations eleven a and eleven b. Section Three, subsection B, page six, equation fifteen c and the following paragraph. Section Five, page eleven, discussion of general complex amplitude matrices.",
+    "path": "README.md",
+    "prior_credit": "Paul M. Alsing and Richard J. Birrittella introduced the principal-minor approximation in their 2024 preprint and gave numerical evidence for the general lower bound. They proved equality for the two-qubit case.",
+    "revision": "003e759dfc46975bb119a232e67c09c878cf7acb",
+    "sha256": "70b6080e69f11035b98ac6bcc6c4ca95c544bc6df430a4a07d406b655ca63b0e"
+  },
+  "source_digest": "70b6080e69f11035b98ac6bcc6c4ca95c544bc6df430a4a07d406b655ca63b0e",
+  "sources": {
+    "README.md": {
+      "sha256": "70b6080e69f11035b98ac6bcc6c4ca95c544bc6df430a4a07d406b655ca63b0e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder Matrix\n\ndef wishpool_target_prop : Prop :=\n  open Classical in\n  ∀ (d : ℕ) (C : Matrix (Fin d) (Fin d) ℂ),\n    0 < d →\n    (∑ n, ∑ m, ‖C n m‖ ^ 2) = (1 : ℝ) →\n    let approximateNegativity : ℝ :=\n      (1 / 2) * ∑ n, ∑ m, if m = n then 0 else ‖C n n * C m m - C n m * C m n‖\n    let partialTranspose : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n      fun x y => C x.1 y.2 * star (C y.1 x.2)\n    let traceNorm : ℝ := RCLike.re (CFC.sqrt (partialTransposeᴴ * partialTranspose)).trace\n    Real.logb 2 (1 + 2 * approximateNegativity) ≤ Real.logb 2 traceNorm\n",
+    "state": "preparing",
+    "target_digest": "8fc8c8e8639613e3a8bf4e1f7d7df61fd99b7371118283afc37008a4fb742b00"
+  },
+  "target_id": "proposition"
+}

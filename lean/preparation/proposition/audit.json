@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included with a single product basis vector. Dimension zero cannot support the unit vector normalization and is explicitly excluded.",
+      "clause": "dimension-and-basis",
+      "conclusion": "The subsequent inequality concerns every normalized amplitude in this full dimension and matrix domain, so the quantification implements the general pure state assertion.",
+      "definitions": "Fin d provides exactly the labels from zero through dimension minus one. The pair of finite labels indexes the fixed product basis and the entries of the amplitude matrix.",
+      "dependencies": "The indexing uses the finite type Fin, complex scalars and matrices provided by Mathlib. No separate sampling or basis selection theorem is assumed.",
+      "hypotheses": "The assumption of equal finite subsystem dimensions and a positive dimension is explicit. Complex entries carry arbitrary phases and no Hermitian or positivity condition is imposed.",
+      "nonvacuity": "For any positive dimension take the entry indexed by zero and zero equal to one and every other entry zero. This realizes an admissible product state.",
+      "quantifiers": "The universal binders range over every natural dimension and every complex square matrix of that dimension. The implication restricts the dimension to positive integers.",
+      "scope_and_credit": "The introduction and Section Two of the April 2024 preprint of Paul M. Alsing and Richard J. Birrittella describe arbitrary complex amplitude matrices in a computational product basis. Their separate mixed ensemble assertion has additional restrictions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zeros and rank deficient matrices are admissible. A completely zero amplitude matrix is excluded by the normalization and a dimension one unit complex entry is allowed.",
+      "clause": "normalization",
+      "conclusion": "This is the normalization required to interpret the state as a pure density matrix of trace one and its partial transpose as a trace one Hermitian matrix.",
+      "definitions": "The complex norm squared is the absolute value squared of an entry. Expanding the diagonal of the amplitude times its conjugate transpose gives the sum of exactly these nonnegative real squares.",
+      "dependencies": "The equivalence uses the matrix conjugate transpose and the elementary identity that a complex number times its conjugate is its squared modulus. No extra normalization of the amplitude matrix trace is required.",
+      "hypotheses": "The displayed trace condition is equivalent to the real sum equalling one. It also gives the squared norm of the vector represented in the orthonormal product basis.",
+      "nonvacuity": "The matrix with a single unit entry at row zero and column zero satisfies the sum condition for every positive dimension. A diagonal matrix with two entries of magnitude one over the square root of two gives a normalized state in dimension two.",
+      "quantifiers": "The two finite sums range independently over every row and column index. The unit norm condition is required for each universally quantified amplitude matrix.",
+      "scope_and_credit": "Page two at the beginning of Section Two states the state vector normalization as the entrywise sum of absolute squares and the trace of the amplitude times its adjoint. This is the same condition used by the original authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For dimension one the pure density matrix consists of the single real unit entry despite a possible phase of the amplitude. A rank one amplitude matrix also gives an allowed product state.",
+      "clause": "pure-state-density",
+      "conclusion": "The density matrix is implicit in the formula for its partial transpose. Substituting the outer product into that formula yields exactly the finite matrix used on the right of the requested bound.",
+      "definitions": "The vector at a basis label is the corresponding amplitude. Its outer product has an entry equal to the first amplitude times the conjugate of the second amplitude. The Lean expression substitutes the second index exchange directly into this outer product.",
+      "dependencies": "This direct entry formula uses multiplication and complex conjugation through star. It needs no choice of eigenvectors, Schmidt representation, ensemble or basis transformation.",
+      "hypotheses": "The assumed unit norm of the amplitude vector makes its outer product positive semidefinite of trace one. There is no separate ensemble or mixed density matrix being quantified.",
+      "nonvacuity": "The vector with one unit coordinate constructs an actual density matrix. The outer product still exists for all entangled or singular normalized amplitude matrices.",
+      "quantifiers": "For each amplitude matrix the vector and pure density operator are uniquely determined. Both row and column of the resulting matrix run over all ordered pairs of finite labels.",
+      "scope_and_credit": "The pure state expansion and outer product are the definitions on pages one and two and at the start of Section Three subsection B on page five of the preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The second factor transpose is meaningful even in dimension one and for zero entries. No inverse of the state or any amplitude minor enters this definition.",
+      "clause": "second-factor-partial-transpose",
+      "conclusion": "This constructs the same partial transpose used to compute exact logarithmic negativity. Its trace remains one because the swapped labels coincide on each diagonal entry.",
+      "definitions": "Exchanging only the second labels takes the original density entry at row n and q and column p and m. The target multiplies the corresponding amplitude and the complex conjugate of the second amplitude.",
+      "dependencies": "The matrix over two copies of Fin d and the complex star operation implement the entrywise transpose on the second factor. The conjugation belongs to the pure density outer product.",
+      "hypotheses": "The rule is valid for arbitrary complex amplitudes without assuming the entries real. Its diagonal is the squared modulus of each amplitude and its adjoint equals itself by conjugating reversed entries.",
+      "nonvacuity": "For the normalized single entry matrix the partial transpose has one unit diagonal entry and all other entries zero, so the construction gives a well defined nonzero matrix.",
+      "quantifiers": "The entry rule applies to every row pair and every column pair independently in the product basis. In the target row x is the pair n and m and column y is the pair p and q.",
+      "scope_and_credit": "Section Two on page two specifies partial transpose on subsystem b and Section Three subsection B on page five writes the corresponding partial transpose of the pure state outer product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues contribute zero to the trace norm and to the negativity. If there are no negative eigenvalues then the trace norm is one and exact logarithmic negativity vanishes.",
+      "clause": "exact-logarithmic-negativity",
+      "conclusion": "Real.logb with base two applied to this trace norm is therefore exactly the displayed exact logarithmic negativity. Since the trace norm is at least one, the logarithm has strictly positive argument.",
+      "definitions": "For a Hermitian partial transpose, the positive square root of its adjoint times itself has eigenvalues equal to the absolute values of its real eigenvalues. The trace is real and equals the sum of these absolute values. The eigenvalue sum equals one by normalization, so the absolute sum equals one plus twice the sum of absolute negative eigenvalues.",
+      "dependencies": "The identification uses the finite dimensional Hermitian spectral theorem, the positive matrix square root of the adjoint product and the trace of a Hermitian matrix. The frozen target uses Mathlib CFC.sqrt and RCLike.re without requiring a separate upstream result.",
+      "hypotheses": "The outer product entry formula ensures Hermitian symmetry and retains the trace one hypothesis. The adjoint product is positive semidefinite. These facts make the positive square root and its real trace the appropriate trace norm.",
+      "nonvacuity": "For a normalized product basis state the trace norm is one. The definition also accepts a maximally entangled state in dimension two whose trace norm is two.",
+      "quantifiers": "The exact negativity in the frozen prose counts all negative eigenvalues with multiplicity of the full matrix on the product space. The real trace of the positive square root accounts for all singular values with their multiplicities.",
+      "scope_and_credit": "The definition by negative eigenvalues and base two logarithm is given in the introduction and Section Two of the original paper. The trace norm representation is an equivalent mathematical formulation of that definition under the frozen normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal indices contribute zero and dimension one yields only such an index pair. If the amplitude is a product of a column and row, every two by two principal determinant vanishes.",
+      "clause": "principal-minor-approximation",
+      "conclusion": "The approximate negativity is nonnegative. The final target applies base two logarithm to one plus twice this quantity, in agreement with the second part of the displayed definition.",
+      "definitions": "The two by two principal determinant on rows and columns n and m is the product of the diagonal entries minus the product of the off diagonal entries. Its complex modulus is exactly the displayed norm in Lean, with the factor one half outside both sums.",
+      "dependencies": "The finite double sum, equality test, complex norm and real logarithm suffice to express the formula. There is no substitution of a permanent, a mixed state matrix entry difference or a sum over all minors.",
+      "hypotheses": "This expression is defined for every complex amplitude matrix, without restrictions on its symmetry, phases, signs or invertibility. Normalization supplies the pure state context of the approximation.",
+      "nonvacuity": "A normalized diagonal amplitude in dimension two with both diagonal entries of magnitude one over the square root of two gives a nonzero principal determinant and approximate negativity one half.",
+      "quantifiers": "Both indices independently traverse Fin d, and only unequal ordered index pairs contribute. Symmetric ordered pairs account for each unordered pair twice, which explains the factor one half.",
+      "scope_and_credit": "Page four of Section Three gives equations eleven a and eleven b and explains the absolute determinant rather than the permanent. Page six repeats the same quantity in equation fifteen c. Section Three subsection C proves equality in the two qubit case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one and product states permit zero logarithmic negativity on both sides. The original two qubit equality is included. Other dimensions and arbitrary complex phases remain in the universally quantified claim.",
+      "clause": "universal-lower-bound",
+      "conclusion": "The weak inequality has the approximate logarithmic negativity on the left and the exact logarithmic negativity on the right. It permits equality and makes no assertion that the bound is attained only in a specified dimension.",
+      "definitions": "The left logarithm uses the ordered half sum of absolute principal determinants, and the right logarithm uses the trace norm of the second subsystem partial transpose. The preceding normalization makes the latter the exact expression of the original paper.",
+      "dependencies": "The correspondence uses trace preservation under partial transpose and the trace norm identity for a trace one Hermitian matrix. The base two logarithm is increasing on positive arguments, so the negative eigenvalue sum formulation on page eleven is equivalent to this logarithmic statement.",
+      "hypotheses": "The sole mathematical restrictions are positive common dimension and squared Frobenius norm one. In particular arbitrary complex amplitudes need not be positive Hermitian, real or of full rank.",
+      "nonvacuity": "A normalized product state satisfies the hypotheses for every positive dimension. Both logarithmic arguments are positive since the approximate quantity is nonnegative and the partial transpose trace norm is at least one.",
+      "quantifiers": "The final inequality is inside the universal binders for every positive finite common dimension and every normalized complex amplitude matrix. There are no further hidden quantifiers or sampling requirements in the statement.",
+      "scope_and_credit": "The introduction on pages one and two states the arbitrary complex lower bound. Section Three subsection A on pages four and five reports numerical evidence and subsection B on page six calls its argument a plausibility argument without formal proof. Section Five on page eleven repeats the same weak bound. This is independent of the positive Hermitian ensemble sandwich at equation twenty two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b49a7f70fe71ea835cfe8fd2d318b5b5c0d82ff397d246ea1fccb07e55c6d33f",
+  "repository": "lean4human/L4H-20261211-050019-6144-PureStateLogarithmicNegativityPrincipalMinorLowerBound",
+  "reviewer_operation": "site-review-TqodAyvPptxk_lfbTCLd_xn6gEwJky_rE0FVCeMCEZE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete original pure state question is identified in the introduction and Section Three of the April 2024 preprint, with the definitions and normalization on pages one and two, equations eleven a and eleven b on page four, the explicit statement on page five, the acknowledgement of a plausibility argument on page six, and the equivalent negativity bound in Section Five on page eleven. All terms in the frozen manuscript are accounted for by the dimension and basis, normalization, pure density construction, second factor partial transpose, exact negativity, principal minor approximation and universal inequality clauses. The two qubit analytic equality is a special case from page seven. The positive Hermitian equality and the mixed ensemble sandwich use additional restrictions, and the latter has a separate problem record with a fixed team theorem. No sampling restriction is added to the pure state target. The principal determinant definition uses the complex modulus and the half sum over ordered distinct pairs, and the exact spectral negativity agrees with the trace norm expression because the partial transpose is Hermitian with trace one.",
+  "source_digest": "70b6080e69f11035b98ac6bcc6c4ca95c544bc6df430a4a07d406b655ca63b0e",
+  "target_id": "proposition"
+}
