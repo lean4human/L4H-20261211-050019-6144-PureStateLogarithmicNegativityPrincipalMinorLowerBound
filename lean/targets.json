@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-050019-6144-PureStateLogarithmicNegativityPrincipalMinorLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Set $\\lvert\\psi\\rangle=\\sum_{n,m=0}^{d-1}c_{nm}\\lvert n,m\\rangle$ and $\\rho=\\lvert\\psi\\rangle\\langle\\psi\\rvert$. Write $\\Gamma_B$ for partial transpose on the second subsystem in the fixed basis, so $(\\rho^{\\Gamma_B})_{(n,m),(p,q)}=c_{nq}\\overline{c_{pm}}$. Let $\\lambda_k$ be the eigenvalues of $\\rho^{\\Gamma_B}$, counted with multiplicity. Define its exact logarithmic negativity by\n$$\nN_e(C)=\\sum_{\\lambda_k<0}\\lvert\\lambda_k\\rvert,\n\\qquad LN_e(C)=\\log_2\\!\\bigl(1+2N_e(C)\\bigr).\n$$\n\nDefine the principal-minor approximation by\n$$\nN_a(C)=\\frac12\\sum_{n=0}^{d-1}\\sum_{\\substack{0\\le m<d\\\\m\\ne n}}\n\\bigl\\lvert c_{nn}c_{mm}-c_{nm}c_{mn}\\bigr\\rvert,\n\\qquad LN_a(C)=\\log_2\\!\\bigl(1+2N_a(C)\\bigr).\n$$\n\nDoes $LN_a(C)\\le LN_e(C)$ hold for every such $d$ and $C$?",
+          "title": "Alsing and Birrittella’s lower-bound conjecture for pure-state logarithmic negativity",
+          "value": "The inequality quantifies how much entanglement the principal-minor formula can certify from the amplitudes of a pure bipartite state in a fixed product basis, without diagonalizing its partially transposed density matrix."
+        },
+        "zh": {
+          "statement": "设 $\\lvert\\psi\\rangle=\\sum_{n,m=0}^{d-1}c_{nm}\\lvert n,m\\rangle$，并记 $\\rho=\\lvert\\psi\\rangle\\langle\\psi\\rvert$。以 $\\Gamma_B$ 表示在固定基下对第二个子系统作偏转置，因此 $(\\rho^{\\Gamma_B})_{(n,m),(p,q)}=c_{nq}\\overline{c_{pm}}$。令 $\\lambda_k$ 为 $\\rho^{\\Gamma_B}$ 的特征值，按重数计。定义精确对数负性\n$$\nN_e(C)=\\sum_{\\lambda_k<0}\\lvert\\lambda_k\\rvert,\n\\qquad LN_e(C)=\\log_2\\!\\bigl(1+2N_e(C)\\bigr).\n$$\n\n定义由二阶主子式给出的近似量\n$$\nN_a(C)=\\frac12\\sum_{n=0}^{d-1}\\sum_{\\substack{0\\le m<d\\\\m\\ne n}}\n\\bigl\\lvert c_{nn}c_{mm}-c_{nm}c_{mn}\\bigr\\rvert,\n\\qquad LN_a(C)=\\log_2\\!\\bigl(1+2N_a(C)\\bigr).\n$$\n\n对每个这样的 $d$ 和 $C$，是否都有 $LN_a(C)\\le LN_e(C)$？",
+          "title": "Alsing 与 Birrittella 的纯态对数负性下界猜想",
+          "value": "这一不等式给出一种直接从固定乘积基中的双体纯态振幅认证纠缠下界的方法，计算时无需对偏转置后的密度矩阵作对角化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul M. Alsing",
+          "Richard J. Birrittella"
+        ],
+        "locator": "Section Three, subsection A, page four, equations eleven a and eleven b. Section Three, subsection B, page six, equation fifteen c and the following paragraph. Section Five, page eleven, discussion of general complex amplitude matrices.",
+        "path": "README.md",
+        "prior_credit": "Paul M. Alsing and Richard J. Birrittella introduced the principal-minor approximation in their 2024 preprint and gave numerical evidence for the general lower bound. They proved equality for the two-qubit case.",
+        "revision": "003e759dfc46975bb119a232e67c09c878cf7acb",
+        "sha256": "70b6080e69f11035b98ac6bcc6c4ca95c544bc6df430a4a07d406b655ca63b0e"
+      },
+      "state": "preparing",
+      "target_digest": "8fc8c8e8639613e3a8bf4e1f7d7df61fd99b7371118283afc37008a4fb742b00"
+    }
+  }
 }
